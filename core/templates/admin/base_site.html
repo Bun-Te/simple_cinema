@@ -1,0 +1,66 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+<style>
+    /* Premium Cinemagic Theme for Django Admin */
+    :root {
+        --primary: #E50914;
+        --secondary: #111112;
+        --accent: #ff0f1f;
+    }
+
+    #header {
+        background: #000 !important;
+        border-bottom: 2px solid var(--primary);
+    }
+
+    #branding h1 {
+        font-family: 'Orbitron', 'Inter', sans-serif;
+        color: var(--primary) !important;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .module h2,
+    .module caption,
+    .inline-group h2 {
+        background: var(--primary) !important;
+    }
+
+    div.breadcrumbs {
+        background: #1a1a1a !important;
+    }
+
+    .button,
+    input[type=submit],
+    input[type=button],
+    .submit-row input,
+    a.button {
+        background: var(--primary) !important;
+        border-radius: 6px !important;
+        transition: all 0.3s ease;
+    }
+
+    .button:hover,
+    input[type=submit]:hover {
+        background: var(--accent) !important;
+        transform: translateY(-1px);
+    }
+
+    #content-main {
+        padding: 2.5rem;
+    }
+
+    .module {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #333;
+    }
+
+    /* Simple Dark Theme overrides if not in system dark mode */
+    body {
+        background: #0A0A0B !important;
+        color: #eee !important;
+    }
+</style>
+{% endblock %}

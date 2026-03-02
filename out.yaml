@@ -1,0 +1,7 @@
+openapi: 3.0.3
+info:
+  title: Cinemagic API
+  version: 1.0.0
+  description: Modern Cinema API for movies, cinemas, and shows.
+paths: {}
+components: {}

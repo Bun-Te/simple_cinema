@@ -1,0 +1,596 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemagic Dashboard | Premium Management</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0A0A0B;
+            --secondary-bg: #111112;
+            --accent-red: #E50914;
+            --accent-hover: #ff0f1f;
+            --text-main: #FFFFFF;
+            --text-secondary: #9CA3AF;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--primary-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--secondary-bg);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem 1.5rem;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-red);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--glass);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav-link.active {
+            border-left: 4px solid var(--accent-red);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 2.5rem;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-red);
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Banners & Cards */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .item-card {
+            background: var(--secondary-bg);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        /* Buttons */
+        .btn-premium {
+            background: var(--accent-red);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-premium:hover {
+            background: var(--accent-hover);
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--glass);
+            color: white;
+        }
+
+        /* Badges */
+        .badge {
+            background: var(--glass);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Utilities */
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: var(--glass);
+            border: 1px dashed var(--glass-border);
+            border-radius: 24px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">Cinemagic</div>
+        <nav class="nav-menu">
+            <li class="nav-item">
+                <a href="/?section=overview" class="nav-link {% if section == 'overview' %}active{% endif %}">📊
+                    Overview</a>
+            </li>
+            <li class="nav-item">
+                <a href="/?section=movies" class="nav-link {% if section == 'movies' %}active{% endif %}">🎬 Movie
+                    Library</a>
+            </li>
+            <li class="nav-item">
+                <a href="/?section=media" class="nav-link {% if section == 'media' %}active{% endif %}">✨ Media &
+                    Promos</a>
+            </li>
+            <li class="nav-item">
+                <a href="/?section=ops" class="nav-link {% if section == 'ops' %}active{% endif %}">🏢 Cinema Ops</a>
+            </li>
+        </nav>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--glass-border);">
+            <a href="/api/docs/" class="nav-link">📖 Scalar Docs</a>
+            <a href="/admin/" class="nav-link">🔐 Master Admin</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        {% if messages %}
+        <div style="margin-bottom: 2rem;">
+            {% for message in messages %}
+            <div
+                style="padding: 1.5rem; border-radius: 16px; background: rgba(229, 9, 20, 0.1); border: 1px solid var(--accent-red); color: white;">
+                {{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <header>
+            <div>
+                <h1>{{ section|title }}</h1>
+                <p style="color: var(--text-secondary);">Command Center</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                {% if section == 'movies' %}
+                <a href="{% url 'entity-add' 'movie' %}" class="btn-premium">+ Movie</a>
+                <a href="{% url 'entity-add' 'genre' %}" class="btn-outline">+ Genre</a>
+                {% elif section == 'media' %}
+                <a href="{% url 'entity-add' 'banner' %}" class="btn-premium">+ Banner</a>
+                <a href="{% url 'entity-add' 'promotion' %}" class="btn-outline">+ Promo</a>
+                {% elif section == 'ops' %}
+                <a href="{% url 'entity-add' 'cinema' %}" class="btn-premium">+ Cinema</a>
+                <a href="{% url 'entity-add' 'timeshow' %}" class="btn-outline">+ Show</a>
+                {% endif %}
+                <div
+                    style="display: flex; align-items: center; gap: 10px; background: var(--secondary-bg); padding: 8px 16px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                    <div
+                        style="width: 32px; height: 32px; background: var(--accent-red); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800;">
+                        M</div>
+                    <span>Manager</span>
+                </div>
+            </div>
+        </header>
+
+        {% if section == 'overview' %}
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Movies</div>
+                <div class="stat-value">{{ movies.count }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Active Banners</div>
+                <div class="stat-value">{{ banners.count }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Cinemas</div>
+                <div class="stat-value">{{ cinemas.count }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Showtimes Today</div>
+                <div class="stat-value">{{ time_shows.count }}</div>
+            </div>
+        </section>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+            <div class="stat-card">
+                <h3 style="margin-bottom: 1.5rem;">🔥 Recent Banners</h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    {% for banner in banners|slice:":3" %}
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <img src="{% if banner.image %}{{ banner.image.url }}{% endif %}"
+                            style="width: 60px; height: 40px; border-radius: 8px; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 600;">{{ banner.title }}</div>
+                            <span class="badge"
+                                style="background: var(--accent-red); color: white; display: inline-block; margin-top: 4px;">{{
+                                banner.category.name }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3 style="margin-bottom: 1.5rem;">🏢 Top Cinemas</h3>
+                {% for cinema in cinemas|slice:":3" %}
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-weight: 600;">{{ cinema.name }}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ cinema.location.city }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% elif section == 'movies' %}
+        <div class="items-grid">
+            {% for movie in movies %}
+            <div class="item-card">
+                <div style="position: relative;">
+                    <img src="{% if movie.poster %}{{ movie.poster.url }}{% endif %}" class="card-image">
+                    <div style="position: absolute; top: 12px; right: 12px; display: flex; gap: 8px;">
+                        <a href="{% url 'entity-edit' 'movie' movie.pk %}"
+                            style="background: rgba(0,0,0,0.8); padding: 8px; border-radius: 10px; text-decoration: none;">✏️</a>
+                        <a href="{% url 'entity-delete' 'movie' movie.pk %}"
+                            style="background: rgba(0,0,0,0.8); padding: 8px; border-radius: 10px; text-decoration: none;"
+                            onclick="return confirm('Delete movie?')">🗑️</a>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>{{ movie.title }}</h3>
+                    <div style="margin: 10px 0; color: var(--text-secondary); font-size: 0.85rem;">⏱️
+                        {{movie.duration_minutes }}m | {{ movie.release_date|date:"Y" }}</div>
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                        {% for genre in movie.genres.all %}<span class="badge">{{ genre.name }}</span>{% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state" style="grid-column: 1/-1;">No movies found.</div>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h3 style="margin-bottom: 1.5rem;">🏷️ Manage Genres</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                {% for genre in genres %}
+                <div class="stat-card" style="padding: 10px 20px; display: flex; align-items: center; gap: 15px;">
+                    <span>{{ genre.name }}</span>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="{% url 'entity-edit' 'genre' genre.pk %}"
+                            style="text-decoration: none; font-size: 0.8rem;">✏️</a>
+                        <a href="{% url 'entity-delete' 'genre' genre.pk %}"
+                            style="text-decoration: none; font-size: 0.8rem;"
+                            onclick="return confirm('Delete genre?')">🗑️</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% elif section == 'media' %}
+        <h3 style="margin-bottom: 2rem;">🖼️ Advertising Banners</h3>
+        <div class="items-grid">
+            {% for banner in banners %}
+            <div class="item-card">
+                <div style="position: relative;">
+                    <img src="{% if banner.image %}{{ banner.image.url }}{% endif %}" class="card-image"
+                        style="height: 180px;">
+                    <div style="position: absolute; top: 12px; right: 12px; display: flex; gap: 8px;">
+                        <a href="{% url 'entity-edit' 'banner' banner.pk %}"
+                            style="background: rgba(0,0,0,0.8); padding: 8px; border-radius: 10px; text-decoration: none;">✏️</a>
+                        <a href="{% url 'entity-delete' 'banner' banner.pk %}"
+                            style="background: rgba(0,0,0,0.8); padding: 8px; border-radius: 10px; text-decoration: none;"
+                            onclick="return confirm('Delete banner?')">🗑️</a>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <span class="badge" style="background: var(--accent-red); color: white;">
+                        {{banner.category.name}}</span>
+                    <h3 style="margin-top: 10px;">{{ banner.title }}</h3>
+
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state" style="grid-column: 1/-1;">No media banners found.</div>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top: 4rem;">
+            <h3 style="margin-bottom: 2rem;">📣 Promotions & Blogs</h3>
+            <div class="items-grid">
+                {% for promo in promotions %}
+                <div class="item-card"
+                    style="border: 1px solid var(--glass-border); display: flex; flex-direction: column;">
+                    <div style="position: relative; height: 180px; overflow: hidden;">
+                        <img src="{% if promo.image %}{{ promo.image.url }}{% endif %}" class="card-image"
+                            style="height: 100%; transition: transform 0.5s ease;">
+
+                        <!-- Floating Actions -->
+                        <div style="position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; opacity: 0; transition: opacity 0.3s;"
+                            class="card-actions">
+                            <a href="{% url 'entity-edit' 'promotion' promo.pk %}"
+                                style="background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); padding: 8px; border-radius: 10px; text-decoration: none; border: 1px solid var(--glass-border);">✏️</a>
+                            <a href="{% url 'entity-delete' 'promotion' promo.pk %}"
+                                style="background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); padding: 8px; border-radius: 10px; text-decoration: none; border: 1px solid var(--glass-border);"
+                                onclick="return confirm('Delete promo?')">🗑️</a>
+                        </div>
+
+                        <!-- Accent Bar -->
+                        <div
+                            style="position: absolute; bottom: 0; left: 0; width: 4px; height: 100%; background: var(--accent-red);">
+                        </div>
+                    </div>
+
+                    <div class="card-content" style="flex-grow: 1; display: flex; flex-direction: column; gap: 0.8rem;">
+                        <h3 style=" font-size: 1.1rem; color: var(--text-main);">
+                            {{promo.title }}</h3>
+
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin: 0;">
+                            {{ promo.content|truncatechars:120 }}
+                        </p>
+
+                        <div
+                            style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+                            <span
+                                style="font-size: 0.75rem; color: var(--text-secondary); display: flex; align-items: center; gap: 5px;">
+                                📅 {{ promo.created_at|date }}
+                            </span>
+                            <span class="badge"
+                                style="background: rgba(229, 9, 20, 0.1); color: var(--accent-red); border: 1px solid rgba(229, 9, 20, 0.2);">Blog
+                                Post</span>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    .item-card:hover .card-actions {
+                        opacity: 1 !important;
+                    }
+
+                    .item-card:hover .card-image {
+                        transform: scale(1.05);
+                    }
+                </style>
+                {% empty %}
+                <div class="empty-state" style="grid-column: 1/-1;">No promotions found.</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h3 style="margin-bottom: 1.5rem;">🏷️ Media Categories</h3>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                {% for cat in categories %}
+                <div class="stat-card" style="padding: 10px 20px; display: flex; align-items: center; gap: 15px;">
+                    <span>{{ cat.name }}</span>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="{% url 'entity-edit' 'category' cat.pk %}"
+                            style="text-decoration: none; font-size: 0.8rem;">✏️</a>
+                        <a href="{% url 'entity-delete' 'category' cat.pk %}"
+                            style="text-decoration: none; font-size: 0.8rem;"
+                            onclick="return confirm('Delete category?')">🗑️</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% elif section == 'ops' %}
+        <div class="stat-card" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 2rem;">📽️ Active Showtimes</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
+                            <th style="padding: 12px;">Movie</th>
+                            <th style="padding: 12px;">Cinema</th>
+                            <th style="padding: 12px;">Start Time</th>
+                            <th style="padding: 12px;">Price</th>
+                            <th style="padding: 12px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for show in time_shows %}
+                        <tr style="border-bottom: 1px solid var(--glass-border);">
+                            <td style="padding: 12px;">{{ show.movie.title }}</td>
+                            <td style="padding: 12px;">{{ show.cinema.name }}</td>
+                            <td style="padding: 12px;">{{ show.start_time|date:"D d M, H:i" }}</td>
+                            <td style="padding: 12px; color: var(--accent-red); font-weight: 700;">${{ show.price }}
+                            </td>
+                            <td style="padding: 12px;">
+                                <div style="display: flex; gap: 8px;">
+                                    <a href="{% url 'entity-edit' 'timeshow' show.pk %}"
+                                        style="text-decoration: none;">✏️</a>
+                                    <a href="{% url 'entity-delete' 'timeshow' show.pk %}"
+                                        style="text-decoration: none;"
+                                        onclick="return confirm('Remove showtime?')">🗑️</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="empty-state">No showtimes scheduled.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="stat-card">
+                <h3 style="margin-bottom: 1.5rem;">🏢 Cinemas</h3>
+                {% for cinema in cinemas %}
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 10px; background: var(--glass); border-radius: 12px;">
+                    <div>
+                        <div style="font-weight: 600;">{{ cinema.name }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ cinema.location.city }}</div>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="{% url 'entity-edit' 'cinema' cinema.pk %}" style="text-decoration: none;">✏️</a>
+                        <a href="{% url 'entity-delete' 'cinema' cinema.pk %}" style="text-decoration: none;"
+                            onclick="return confirm('Remove cinema?')">🗑️</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="stat-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0;">📍 Locations</h3>
+                    <a href="{% url 'entity-add' 'location' %}" class="btn-outline"
+                        style="padding: 4px 10px; font-size: 0.75rem;">+ Add</a>
+                </div>
+                {% for loc in locations %}
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 10px; background: var(--glass); border-radius: 12px;">
+                    <span style="font-size: 0.85rem;">{{ loc.city }} - <span
+                            style="color: var(--text-secondary);">{{loc.address }}</span></span>
+                    <div style="display: flex; gap: 10px;">
+                        <a href="{% url 'entity-edit' 'location' loc.pk %}" style="text-decoration: none;">✏️</a>
+                        <a href="{% url 'entity-delete' 'location' loc.pk %}" style="text-decoration: none;"
+                            onclick="return confirm('Delete location?')">🗑️</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </main>
+</body>
+
+</html>
